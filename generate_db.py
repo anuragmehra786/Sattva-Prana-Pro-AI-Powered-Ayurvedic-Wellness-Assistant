@@ -28,20 +28,324 @@ templates = [
     ("Skin", "Pitta", "Skin conditions like acne and rashes are often caused by Rakta (blood) and Pitta vitiation. Herbal pastes containing sandalwood, neem, and turmeric are highly effective."),
     ("Immunity", "General", "To boost Ojas (immunity), daily Rasayanas (rejuvenating tonics) like Chyawanprash combined with proper 8-hour sleep cycles are paramount.")
 ]
+# -------------------------------
+# Knowledge Metadata Dictionary
+# -------------------------------
 
+knowledge_metadata = {
+    "Hair": {
+
+        "Vata": {
+
+            "condition":"Hair Fall",
+
+            "symptoms":[
+                "Dry scalp",
+                "Hair thinning",
+                "Split ends"
+            ],
+
+            "causes":[
+                "Dryness",
+                "Stress",
+                "Poor nutrition"
+            ],
+
+            "recommended_foods":[
+                "Ghee",
+                "Milk",
+                "Sesame"
+            ],
+
+            "avoid_foods":[
+                "Dry food"
+            ],
+
+            "herbs":[
+                "Ashwagandha",
+                "Bhringaraj"
+            ],
+
+            "yoga":[
+                "Sarvangasana"
+            ],
+
+            "pranayama":[
+                "Nadi Shodhana"
+            ],
+
+            "keywords":[
+                "hair fall",
+                "dry scalp",
+                "vata"
+            ]
+
+        },
+
+        "Pitta": {
+
+            "condition":"Hair Fall",
+
+            "symptoms":[
+                "Premature greying",
+                "Burning scalp"
+            ],
+
+            "causes":[
+                "Heat",
+                "Spicy food"
+            ],
+
+            "recommended_foods":[
+                "Coconut",
+                "Amla"
+            ],
+
+            "avoid_foods":[
+                "Red chilli"
+            ],
+
+            "herbs":[
+                "Brahmi",
+                "Amla"
+            ],
+
+            "yoga":[
+                "Shavasana"
+            ],
+
+            "pranayama":[
+                "Sheetali"
+            ],
+
+            "keywords":[
+                "hair fall",
+                "pitta",
+                "premature greying"
+            ]
+        },
+
+        "Kapha": {
+
+            "condition": "Hair Fall",
+
+            "symptoms": [
+
+                "Oily scalp",
+
+                "Heavy scalp",
+
+                "Dandruff",
+
+                "Slow hair growth"
+
+            ],
+
+            "causes": [
+
+                "Kapha aggravation",
+
+                "Excess oily food",
+
+                "Poor scalp hygiene"
+
+            ],
+
+            "recommended_foods": [
+
+                "Barley",
+
+                "Millets",
+
+                "Green leafy vegetables"
+
+            ],
+
+            "avoid_foods": [
+
+                "Excess dairy",
+
+                "Sweets",
+
+                "Fried food"
+
+            ],
+
+            "herbs": [
+
+                "Triphala",
+
+                "Neem"
+
+            ],
+
+            "yoga": [
+
+                "Surya Namaskar"
+
+            ],
+
+            "pranayama": [
+
+                "Kapalabhati"
+
+            ],
+
+            "keywords": [
+
+                "kapha hair",
+
+                "dandruff",
+
+                "oily scalp"
+
+            ]
+
+    },
+
+    "Stress": {
+        "condition": "Stress",
+        "symptoms": [
+            "Anxiety",
+            "Restlessness",
+            "Insomnia",
+            "Overthinking"
+        ],
+        "causes": [
+            "Mental pressure",
+            "Irregular routine",
+            "Lack of sleep"
+        ],
+        "recommended_foods": [
+            "Warm milk",
+            "Dates",
+            "Almonds"
+        ],
+        "avoid_foods": [
+            "Coffee",
+            "Energy drinks",
+            "Processed food"
+        ],
+        "herbs": [
+            "Ashwagandha",
+            "Brahmi"
+        ],
+        "yoga": [
+            "Balasana",
+            "Shavasana"
+        ],
+        "pranayama": [
+            "Nadi Shodhana",
+            "Bhramari"
+        ],
+        "keywords": [
+            "stress",
+            "anxiety",
+            "mental health",
+            "depression"
+        ]
+    },
+
+    "Diet": {
+        "condition": "Healthy Diet",
+        "symptoms": [],
+        "causes": [],
+        "recommended_foods": [
+            "Seasonal fruits",
+            "Vegetables",
+            "Whole grains",
+            "Ghee"
+        ],
+        "avoid_foods": [
+            "Junk food",
+            "Packaged food"
+        ],
+        "herbs": [],
+        "yoga": [],
+        "pranayama": [],
+        "keywords": [
+            "diet",
+            "nutrition",
+            "food",
+            "healthy eating"
+        ]
+    },
+
+    "Sleep": {
+        "condition": "Healthy Sleep",
+        "symptoms": [
+            "Insomnia",
+            "Poor sleep"
+        ],
+        "causes": [
+            "Stress",
+            "Late-night routine"
+        ],
+        "recommended_foods": [
+            "Warm milk",
+            "Nutmeg"
+        ],
+        "avoid_foods": [
+            "Coffee",
+            "Heavy dinner"
+        ],
+        "herbs": [
+            "Ashwagandha",
+            "Tagara"
+        ],
+        "yoga": [
+            "Yoga Nidra"
+        ],
+        "pranayama": [
+            "Chandra Bhedana"
+        ],
+        "keywords": [
+            "sleep",
+            "insomnia",
+            "anidra"
+        ]
+    }
+    }
+}
 data = []
 
 # Expand mathematically into 100+ highly robust structured items
 for t, d, c in templates:
     # Append the baseline
-    data.append({"topic": t, "dosha": d, "content": f"Current authentic guidelines advise: {c}", "source": random.choice(sources)})
+    topic_data = knowledge_metadata.get(t, {})
+    meta = topic_data.get(d, {})
+
+    data.append({
+        "id": f"k_{len(data)+1}",
+        "title": f"{d} {t}",
+        "category": "Ayurveda",
+        "topic": t,
+        "subcategory": "",
+        "condition": meta.get("condition", ""),
+        "dosha": d,
+        "symptoms": meta.get("symptoms", []),
+        "causes": meta.get("causes", []),
+        "recommended_foods": meta.get("recommended_foods", []),
+        "avoid_foods": meta.get("avoid_foods", []),
+        "herbs": meta.get("herbs", []),
+        "yoga": meta.get("yoga", []),
+        "pranayama": meta.get("pranayama", []),
+        "keywords": meta.get("keywords", []),
+        "summary": c[:120],
+        "content": c,
+        "source": {
+            "book": random.choice(sources),
+            "chapter": "",
+            "verse": ""
+        }
+    })
 
 # Generate the remainder dynamically mapped to realistic clinical knowledge
 for _ in range(100 - len(data)):
     t = random.choice(topics)
     d = random.choice(doshas)
     s = random.choice(sources)
-    
+
     if t == "Diet":
         c = f"Dietary regimens for {d} must respect the digestive power. A predominant intake of seasonal, lightly cooked vegetables is endorsed. Specifically, foods that do not provoke systemic inflammation are crucial for balancing {d}."
     elif t == "Lifestyle":
@@ -56,11 +360,34 @@ for _ in range(100 - len(data)):
         c = f"Psychological turbulence rooted in {d} exacerbation responds best to continuous grounding therapies. Eliminating neuro-stimulants handles the immediate {d} spikes."
     else:
         c = f"Maintaining homeostasis of the {d} dosha within the {t.lower()} domain prevents disease pathogenesis. The texts prescribe immediate dietary corrections before employing extreme herbal pharmacotherapy."
-        
-    data.append({"topic": t, "dosha": d, "content": c, "source": s})
 
-for i, item in enumerate(data):
-    item["id"] = f"k_{i+1}"
+    meta = knowledge_metadata.get(t, {})
+    data.append({
+
+
+        "id": f"k_{len(data)+1}",
+        "title": f"{d} {t}",
+        "category": "Ayurveda",
+        "topic": t,
+        "subcategory": "",
+        "condition": meta.get("condition", ""),
+        "dosha": d,
+        "symptoms": meta.get("symptoms", []),
+        "causes": meta.get("causes", []),
+        "recommended_foods": meta.get("recommended_foods", []),
+        "avoid_foods": meta.get("avoid_foods", []),
+        "herbs": meta.get("herbs", []),
+        "yoga": meta.get("yoga", []),
+        "pranayama": meta.get("pranayama", []),
+        "keywords": meta.get("keywords", []),
+        "summary": c[:120],
+        "content": c,
+        "source": {
+            "book": s,
+            "chapter": "",
+            "verse": ""
+        }
+    })
 
 with open("knowledge.json", "w") as f:
     json.dump(data, f, indent=2)

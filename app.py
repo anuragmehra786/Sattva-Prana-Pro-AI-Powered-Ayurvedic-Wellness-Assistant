@@ -158,7 +158,7 @@ for msg in active_chat["messages"]:
         if "sources" in msg and msg["sources"]:
             with st.expander("🔍 View Retrieved Sources"):
                 for src in msg["sources"]:
-                    st.markdown(f"<div class='source-block'><span class='badge bg-topic'>{src['source']}</span><span class='badge bg-conf'>{src['confidence']}% Match</span><br><br>{src['content']}</div>", unsafe_allow_html=True)
+                    st.markdown(f"<div class='source-block'><span class='badge bg-topic'>{src['source']['book']}</span><span class='badge bg-conf'>{src['confidence']}% Match</span><br><br>{src['content']}</div>", unsafe_allow_html=True)
 
 # --- CHAT INPUT RAG INFERENCE ---
 default_p = st.session_state.pop("sugg_prompt", "")
@@ -176,12 +176,15 @@ if len(active_chat["messages"]) > 0 and active_chat["messages"][-1]["role"] == "
     current_prompt = active_chat["messages"][-1]["content"]
     
     with st.spinner("Analyzing semantics against Knowledge Base..."):
-        results = retrieve_relevant_knowledge(current_prompt, index, knowledge_data, top_k=4)
+        results = retrieve_relevant_knowledge(current_prompt, index, knowledge_data, top_k=10)
         
         context_html = ""
         avg_conf = 0.0
         if results:
-            avg_conf = round(sum(r['confidence'] for r in results)/len(results))
+            avg_conf = round(
+    sum(r.get("confidence", 35.0) for r in results)
+    / len(results)
+    )
             for res in results:
                 context_html += f"""
                 <div style='background-color:#1a1b23; padding:12px; border-radius:6px; margin-bottom:8px; border-left:3px solid #10b981;'>
@@ -191,7 +194,7 @@ if len(active_chat["messages"]) > 0 and active_chat["messages"][-1]["role"] == "
                         <span class='badge bg-conf'>{res['confidence']}%</span>
                     </div>
                     <p style='margin-top:5px; font-size:0.9em; line-height:1.4;'>"{res['content']}"</p>
-                    <small style='color:#8e8ea0;'><i>Source: {res['source']}</i></small>
+                    <small style='color:#8e8ea0;'><i>Source: {res['source']['book']}</i></small>
                 </div>
                 """
                 
